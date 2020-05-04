@@ -2,8 +2,8 @@
 
 ## Emacs
 ### 設定ファイル
-ウェブを見ると ~/.emacs ， ~/.emacs.el ，または~/.emacs.d/init.elなど色々な情報が  
-ありますがどれでもよいようです．
+ウェブを見るとEmacsの設定ファイルは ~/.emacs とか ~/.emacs.el とか  
+~/.emacs.d/init.el など色々な情報がありますがどれでもよいようです．  
 昔は ~/.emacs.d/init.el は無かったので，これが最近のトレンド？
 
 ### 日本語入力(mozc)
@@ -33,15 +33,16 @@ $ sudo apt install emacs-mozc emacs-mozc-bin
 
 ## プログラミング用フォント
 デフォルトのターミナルのフォントが見づらいという人はフォントを変えましょう．  
-Rictyというフォントがプログラミングによいという意見がありますが，それを使いたい人は  
+Rictyというフォントがプログラミングに最適という人がいるようなので，それを  
+使ってみましょう．インストールは  
 ```
 $ sudo apt install fonts-ricty-diminished
 ```
 すればOKです．
-
-- LXTerminal
+設定は各アプリケーションで適宜．例えば  
+- LXTerminal  
 	編集→設定→スタイルで「Ricty Diminished Regular」などを選ぶ．
-- Emacs
+- Emacs  
 	```
 	(add-to-list 'default-frame-alist '(font . "Ricty Diminished-12"))
 	```
@@ -57,7 +58,7 @@ $ sh /usr/local/chikyu/Anaconda3-2020.02-Linux-x86_64.sh
 
 その後は（英語の）指示通りに（基本的に全てそのままEnter）すればOK．
 
-なおシステムのデフォルトのPythonは（結構古い）version 2.7ですが，ここでインストールされるのは  
-Pythonは3.7です．  
-現在の主流はバージョン3系列に移っていますので，これから勉強するのであれば3.xがオススメです．  
-(2.7はそのうちサポートが切れる)
+なおシステムのデフォルトのPythonは（結構古い）version 2.7ですが，ここでインストール  
+されるのはPythonは3.7です．  
+現在の主流はバージョン3系列に移っていますので，これから勉強するのであれば3.xが  
+オススメです．(2.7はそのうちサポートが切れるので)  
