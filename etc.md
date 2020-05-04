@@ -40,9 +40,9 @@ $ sudo apt install fonts-ricty-diminished
 - LXTerminal  
 	編集→設定→スタイルで「Ricty Diminished Regular」などを選ぶ．
 - Emacs  
-	```
-	(add-to-list 'default-frame-alist '(font . "Ricty Diminished-12"))
-	```
+```
+(add-to-list 'default-frame-alist '(font . "Ricty Diminished-12"))
+```
 	などを設定ファイルに追記．
 
 ## Python
@@ -54,4 +54,20 @@ $ sh /usr/local/chikyu/Anaconda3-2020.02-Linux-x86_64.sh
 
 その後は（英語の）指示通りに（基本的に全てそのままEnter）すればOK．
 
-なおシステムのデフォルトのPythonは（結構古い）version 2.7ですが，ここでインストールされるのはPythonは3.7です．現在の主流はバージョン3系列に移っていますので，これから勉強するのであれば3.xがオススメです．(2.7はそのうちサポートが切れるので)  
+なおシステムのデフォルトのPythonは（結構古い）version 2.7ですが，ここでインストールされるのはPythonは3.7です．現在の主流はバージョン3系列に移っていますので，これから勉強するのであれば3.xがオススメです．(2.7はそのうちサポートが切れるので)
+
+## openssh-server
+ホストマシンからゲストマシンにsshでログインするような設定も可能です．  
+ゲストが停止した状態で，設定→ネットワーク→高度→ポートフォワーディングで，ホストポートを2222，ゲストポートを22に設定します．  
+
+ゲストを起動して
+```
+$ sudo apt install -y openssh-server
+$ sudo systemctl enable ssh
+$ sudo systemctl restart ssh
+```
+すると，ホストマシンの任意のsshクライアントからlocalhostの2222番ポートにsshをすることでゲストにつながるようになります．  
+（この2222は1024以上であれば基本的になんでもOK．）
+
+コマンドラインで一通りの作業ができるようになれば仮想マシンのGUIはなくてもsshでログインして作業ができるので快適かもしれません．
+（ここまで出来る人は自分でホストマシンにも開発環境を作れるでしょうから，あまりこの設定をする意味もないかもしれませんが．）
