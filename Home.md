@@ -16,7 +16,7 @@ VMWare PlayerはWindows版はフリーで使用できますが，Mac版は有償
 
 ### eduvmの利用（推奨）
 こちらであらかじめ用意した仮想マシンイメージeduvmをVirtualboxを用いて使う方法です．  
-詳細は [こちら](eduvm.md) を参照．  
+詳細は [こちら](eduvm) を参照．  
 
 ### 独自の仮想マシンを利用
 
