@@ -59,7 +59,8 @@ $ sudo apt install code
 ```
 /usr/local/chikyu/Anaconda3-2020.02-Linux-x86_64.sh
 ```
-に置いただけ．これは64bit用のPython-3.7．
+に置いただけで別途インストールが必要です．  
+なおこれは64bit用のPython-3.7です．
 
 ## Virtualbox Guest Additions
 メニューの「デバイス」→「Guest Additions CDイメージの挿入」とする．  
@@ -67,9 +68,9 @@ $ sudo apt install code
 ```
 $ sudo sh /mnt/VBoxLinuxAdditions.run
 ```
-すればよい．別途カーネルヘッダのインストールをしたかもしれません．  
+すればOK．別途カーネルヘッダのインストールをしたかもしれません．  
 
-なおVirtualbox-6.1.4付属のものはクリップボード共有にバグがあるので6.1.2を使用した．  
+なおVirtualbox-6.1.4付属のものはクリップボード共有にバグがあるので6.1.2を使いました．  
 
 ## 共有フォルダへのアクセス権限追加
 
