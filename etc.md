@@ -9,7 +9,7 @@ $ sudo adduser hoge
 $ sudo gpasswd -a hoge sudo 
 $ sudo gpasswd -a hoge vboxsf
 ```
-2行目はsudoをできるように，3行目はVirtualboxの共有フォルダにアクセスできるようにするために必要な設定です．
+とします．ここで，2行目はsudoをできるように，3行目はVirtualboxの共有フォルダにアクセスできるようにするために必要な設定です．
 
 ## Emacs
 ### 設定ファイル
@@ -28,6 +28,9 @@ $ sudo apt install emacs-mozc emacs-mozc-bin
 (prefer-coding-system 'utf-8)
 ```
 を設定ファイルに追記すればOK．
+
+- 参考
+    - https://qiita.com/Maizu/items/fee34328f559c7dc59d8
 
 ### テーマ設定
 最近のEmacsはカラーテーマを使えるようです．（昔は色々と自分で設定を・・・）
@@ -49,12 +52,12 @@ $ sudo apt install fonts-ricty-diminished
 すればOKです．
 設定は各アプリケーションで適宜．例えば  
 - LXTerminal  
-	編集→設定→スタイルで「Ricty Diminished Regular」などを選ぶ．
+    編集→設定→スタイルで「Ricty Diminished Regular」などを選ぶ．
 - Emacs  
-```
-(add-to-list 'default-frame-alist '(font . "Ricty Diminished-12"))
-```
-	などを設定ファイルに追記．
+    ```
+    (add-to-list 'default-frame-alist '(font . "Ricty Diminished-12"))
+    ```
+    などを設定ファイルに追記．
 
 ## Python
 /user/local/chikyuに置いてあるAnacondaというPython distributionは以下のようにインストールすることができます．
