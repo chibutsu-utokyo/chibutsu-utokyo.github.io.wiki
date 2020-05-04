@@ -1,5 +1,16 @@
 # 雑多な設定など
 
+## ユーザーの追加
+chikyuというユーザー名が気に食わない人は好きなユーザー名で新たにユーザーアカウントを作ることができます．
+
+例えばhogeというユーザーを作るには
+```
+$ sudo adduser hoge
+$ sudo gpasswd -a hoge sudo 
+$ sudo gpasswd -a hoge vboxsf
+```
+2行目はsudoをできるように，3行目はVirtualboxの共有フォルダにアクセスできるようにするために必要な設定です．
+
 ## Emacs
 ### 設定ファイル
 ウェブを見るとEmacsの設定ファイルは ~/.emacs とか ~/.emacs.el とか ~/.emacs.d/init.el とか色々な情報がありますが，基本的にはどれでもよいようです．  
