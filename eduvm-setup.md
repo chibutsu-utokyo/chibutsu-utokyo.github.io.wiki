@@ -16,12 +16,13 @@ $ sudo apt update
 $ sudo apt upgrade
 ```
 
-## 開発環境
+## 開発環境インストール
 ```
 $ sudo apt install name-of-package
 ```
 でインストールしたもの
 - build-essentials
+- g++
 - gfortran
 - liblapack
 - gnuplot
@@ -59,8 +60,7 @@ $ sudo apt install code
 ```
 /usr/local/chikyu/Anaconda3-2020.02-Linux-x86_64.sh
 ```
-に置いただけで別途インストールが必要です．  
-なおこれは64bit用のPython-3.7です．
+に置いただけで別途インストールが必要です．これは64bit用のPython-3.7です．
 
 ## Virtualbox Guest Additions
 メニューの「デバイス」→「Guest Additions CDイメージの挿入」とする．  
@@ -83,14 +83,13 @@ $ sudo gpasswd -a chikyu vboxsf
 ## 配布用イメージ作成
 
 イメージのディスク容量削減のため不要なものを削除したりする．  
-必要ないかもしれないですが，rootでログインして実行するために  
+必要ないかもしれないですが，rootでログインして実行するために
 ```
 sudo passwd -u root
 ```
-でrootのパスワードを入力してrootログインを有効にする．  
+でrootのパスワードを入力してrootログインを有効にする．
 
-メニューの「入力」→「キーボード」→「Soft Keyboard」でCtrl-Alt-F1を入力し，  
-コンソールからrootでログインして以下を実行．  
+メニューの「入力」→「キーボード」→「Soft Keyboard」でCtrl-Alt-F1を入力し，コンソールからrootでログインして以下を実行．  
 
 ```
 # remove unused packages and cache
@@ -117,15 +116,15 @@ $ passwd -e chikyu
 $ shutdown -h now
 ```
 
-以下はホストマシンで  
+以下はホストマシンで
 ```
 $ VBoxManage modifyhd 仮想マシンイメージ名.vdi --compact
 ```
-および  
+および
 ```
 $ 7z a -tzip 配布用ファイル名.zip 仮想マシンイメージ名.vdi
 ```
-で圧縮をかけた配布用zipファイルを作る．  
+で圧縮をかけた配布用zipファイルを作る．
 
 - 参考
 	- https://qiita.com/tsuchm/items/eb5aa4236996693492b4
