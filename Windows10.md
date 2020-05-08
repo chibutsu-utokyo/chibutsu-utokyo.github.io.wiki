@@ -7,7 +7,7 @@ Macでも同様に使えるものもありますがその場合は違うURLだ�
 ### Mingwを使う方法(一番シンプル)
 Mingwというプログラムを入れることでコマンドプロンプト上でgfortranコマンドが使えます．
 計算機演習でやるレベルのことならこれだけでほぼすべてできます(行列の回のLAPACKを使うやつだけは苦労するかも)．
-https://sourceforge.net/projects/mingw-w64/
+https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/installer/mingw-w64-install.exe/download
 からダウンロードして例えばhttps://www.javadrive.jp/cstart/install/index6.html
 などを参考にしてPATHを通すだけで使えます．PATHの通し方はWindowsアップデートがしっかり追いついていれば左下の検索バーに「環境変数」と入力すれば「システムの環境変数を編集」というものが出るのでそこに飛べばいいと思います．
 これはコンパイラのみを入れる方法で，その他のUNIX環境は一切追加されていないことに注意してください．
