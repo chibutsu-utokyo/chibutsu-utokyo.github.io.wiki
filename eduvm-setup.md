@@ -81,11 +81,12 @@ $ sudo gpasswd -a chikyu vboxsf
 しておく．
 
 ## 配布用イメージ作成
+**必ず共有フォルダは無効にしておくこと!!!**
 
 イメージのディスク容量削減のため不要なものを削除したりする．  
 必要ないかもしれないですが，rootでログインして実行するために
 ```
-sudo passwd -u root
+sudo passwd root
 ```
 でrootのパスワードを入力してrootログインを有効にする．
 
