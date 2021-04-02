@@ -2,7 +2,7 @@
 配布用の仮想マシンイメージ(eduvm)の作成メモです．
 
 ## OSインストール
-Lubuntu-18.04をクリーンインストールする．  
+Lubuntu-20.04.2をクリーンインストールする．  
 デフォルトユーザーは以下の通り．  
 ```
 Full Name: Hanako Chikyu
@@ -20,57 +20,58 @@ $ sudo apt upgrade
 ```
 $ sudo apt install name-of-package
 ```
-でインストールしたもの
-- build-essentials
-- g++
-- gfortran
-- liblapack
-- gnuplot
-- emacs
-- vim
-- zsh
-- tmux
+で適宜インストールすればよい．2021年版は
+```
+$ sudo apt install \
+    fcitx-mozc build-essential g++ gfortran gnuplot \
+    liblapack3 liblapacke libpalack-dev liblapacke-dev \
+    tmux emacs vim zsh
+```
+あたり．
 
-（他にもあったかもしれません．）
 
 ## Atomインストール
 
-たぶん以下の通り．
+以下をコピペして実行．
 ```
-$ wget -qO - https://packagecloud.io/AtomEditor/atom/gpgkey | sudo apt-key add -
-$ sudo sh -c 'echo "deb [arch=amd64] https://packagecloud.io/AtomEditor/atom/any/ any main" > /etc/apt/sources.list.d/atom.list'
-$ sudo apt update
-$ sudo apt install atom
+wget -qO - https://packagecloud.io/AtomEditor/atom/gpgkey | sudo apt-key add -
+sudo sh -c 'echo "deb [arch=amd64] https://packagecloud.io/AtomEditor/atom/any/ any main" > /etc/apt/sources.list.d/atom.list'
+sudo apt update
+sudo apt install atom
 ```
 
 ## VSCodeインストール
 
-たぶん以下の通り．
+以下をコピペして実行．
 ```
-$ curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
-$ sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
-$ sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main" > /etc/apt/sources.list.d/vscode.list'
-$ sudo apt install apt-transport-https
-$ sudo apt update
-$ sudo apt install code
+curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
+sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main" > /etc/apt/sources.list.d/vscode.list'
+sudo apt install apt-transport-https
+sudo apt update
+sudo apt install code
 ```
 
 ## Python (Anaconda)
-容量の関係でダウンロードしたファイルを
+最新版のAnaconda(64bit版)をインストール
 ```
-/usr/local/chikyu/Anaconda3-2020.02-Linux-x86_64.sh
+$ sh Anaconda3-2020.11-Linux-x86_64.sh
 ```
-に置いただけで別途インストールが必要です．これは64bit用のPython-3.7です．
+で `/usr/local/anaconda3` にインストール．シェルの設定は `/etc/skel/.bashrc` に以下を追加
+
+```
+export PATH=/usr/local/anaconda3/bin:${PATH}
+```
+PYTHONHOMEとかの指定はたぶん必要ない．
 
 ## Virtualbox Guest Additions
 メニューの「デバイス」→「Guest Additions CDイメージの挿入」とする．  
-/mntにCDがマウントされた状態になるので
+ゲストOSに依存するが/mntとか/media/chikyu/???とかにCDがマウントされた状態になるので
 ```
 $ sudo sh /mnt/VBoxLinuxAdditions.run
 ```
-すればOK．別途カーネルヘッダのインストールをしたかもしれません．  
+などとすればOK．別途カーネルヘッダのインストールをしたかもしれません．  
 
-なおVirtualbox-6.1.4付属のものはクリップボード共有にバグがあるので6.1.2を使いました．  
 
 ## 共有フォルダへのアクセス権限追加
 
@@ -81,53 +82,90 @@ $ sudo gpasswd -a chikyu vboxsf
 しておく．
 
 ## 配布用イメージ作成
-**必ず共有フォルダは無効にしておくこと!!!**
+配布用イメージ作成時に/home/chikyuの下のファイルを削除するので，**必ず共有フォルダは無効にしておくこと!!!**
 
+### rootログインの設定
 イメージのディスク容量削減のため不要なものを削除したりする．  
-必要ないかもしれないですが，rootでログインして実行するために
+rootでログインして実行するために
 ```
-sudo passwd root
+$ sudo passwd root
 ```
 でrootのパスワードを入力してrootログインを有効にする．
 
-メニューの「入力」→「キーボード」→「Soft Keyboard」でCtrl-Alt-F1を入力し，コンソールからrootでログインして以下を実行．  
-
+### chikyuユーザー環境のリセット
+メニューの「入力」→「キーボード」→「Soft Keyboard」でCtrl-Alt-F1（F2とかの場合もあり）を入力し，コンソールからrootでログインする．
+以下をスクリプトとして保存して実行すればよい．
 ```
-# remove unused packages and cache
-$ apt autoremove
-$ apt autoclean
+#!/bin/bash -x
 
-# remove everything in home directory
-$ rm -fr /home/chikyu/*
-$ rm -fr /home/chikyu/.*
-$ sudo -u chikyu cp /etc/skel/.* /home/chikyu   # 配布版ではこれを忘れていた
+export LANG=C
+export LC_ALL=C
+
+# remove unused packages and cache
+apt autoremove
+apt autoclean
+
+# remove chikyu's home directory (except for shared folder)
+HOMEDIR=/home/chikyu
+find ${HOMEDIR} -user chikyu -type f -exec rm {} \;
+find ${HOMEDIR} -maxdepth 1 ! -path ${HOMEDIR} -user chikyu -type d -exec rm -fr {} \;
+
+# copy default files
+sudo -u chikyu cp /etc/skel/.* /home/chikyu
 
 # compress disk image
-$ dd if=/dev/zero of=zero bs=4k; \rm zero
+dd if=/dev/zero of=zero bs=4k; \rm zero
 
 # disable root
-$ passwd -d root
-$ passwd -l root
+passwd -d root
+passwd -l root
 
 # make user account expired
-$ passwd -d chikyu
-$ passwd -e chikyu
+#passwd -d chikyu
+#passwd -e chikyu
 
 # shutdown
-$ shutdown -h now
+shutdown -h now
 ```
 
+### ディスク圧縮
 以下はホストマシンで
 ```
-$ VBoxManage modifyhd 仮想マシンイメージ名.vdi --compact
+$ VBoxManage modifyhd eduvm2021.vdi --compact
 ```
-および
+
+### zip作成
+仮想マシンが格納されたディレクトリをzipにする．
 ```
-$ 7z a -tzip 配布用ファイル名.zip 仮想マシンイメージ名.vdi
+$ 7z a -tzip 配布用ファイル名.zip 仮想マシンディレクトリ
 ```
-で圧縮をかけた配布用zipファイルを作る．
 
 - 参考
 	- https://qiita.com/tsuchm/items/eb5aa4236996693492b4
 	- https://qiita.com/developer-kikikaikai/items/7deaffd0c9b521e1366c
 
+## VMware版
+### vdiファイルをvmdkファイルに変換
+```
+ $ VBoxManage clonemedium --format VMDK edu2021.vdi edu2021.vmdk
+```
+のように実行．
+
+### 仮想マシン登録
+空の仮想マシンを登録．HDDを削除して，新規追加するときに上で作ったvmdkファイルを指定すればよい．
+
+### 設定
+VirtualBox用のソフトを削除してVMware用をインストール
+```
+$ sudo /opt/VBoxGuestAdditions-6.1.1.8/uninstall.sh
+$ sudo apt install open-vm-tools open-vm-tools-desktop
+```
+
+### chikyuユーザー環境リセット
+VirtualBoxと同じ手順
+
+### 圧縮
+GUIの仮想マシン設定でHDDを圧縮する．
+
+### zip作成
+VirtualBoxと同じ手順
