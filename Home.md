@@ -15,4 +15,4 @@
 
 ## リンク
 - [地球惑星物理学演習ウェブ](https://chibutsu-utokyo.github.io/)
-- [演習用Linux環境](https://github.com/chibutsu-utokyo/ubuntu-22.04)
+- [演習用Linux環境（Github Codespace）](https://github.com/chibutsu-utokyo/debian)
